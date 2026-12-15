@@ -23,23 +23,23 @@ The code assumes a 1000 Hz sampling rate, so frequencies must be below 500 Hz.
 ### Low-pass filter
 Keeps the 5 Hz tone and removes the 100 Hz tone.
 
-![Pole-zero plot](low1.png)
-![Signal before and after](low2.png)
-![Frequency response](low3.png)
+![Pole-zero plot](p1/low1.png)
+![Signal before and after](p1/low2.png)
+![Frequency response](p1/low3.png)
 
 ### High-pass filter
 Keeps the 100 Hz tone and removes the 5 Hz tone.
 
-![Pole-zero plot](high1.png)
-![Signal before and after](high2.png)
-![Frequency response](high3.png)
+![Pole-zero plot](p1/high1.png)
+![Signal before and after](p1/high2.png)
+![Frequency response](p1/high3.png)
 
 ### Band-pass filter
 Keeps only the frequencies between the chosen low and high limits.
 
-![Pole-zero plot](band1.png)
-![Signal before and after](band2.png)
-![Frequency response](band3.png)
+![Pole-zero plot](p1/band1.png)
+![Signal before and after](p1/band2.png)
+![Frequency response](bp1/band3.png)
 
 ## What I learned
 Building this showed me that a filter's behaviour is set by where its poles and zeros sit on the z-plane. I saw how the same Butterworth design gives a low-pass, high-pass or band-pass response depending on the settings, and how the frequency response explains why one tone is kept and the other disappears in the time-domain plot.
