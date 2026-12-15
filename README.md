@@ -18,6 +18,11 @@ Install the libraries and run the script:
 
 The code assumes a 1000 Hz sampling rate, so frequencies must be below 500 Hz.
 
+## How it works
+The filters are 4th-order Butterworth filters designed with SciPy's `signal.butter`. A Butterworth filter has a flat response in the frequencies it keeps, with no ripples, and a smooth roll-off in the frequencies it blocks. The gain falls to about 70% (-3 dB) at the cutoff frequency. The cutoff is given to SciPy as a fraction of the Nyquist frequency (half the 1000 Hz sampling rate), so the 500 Hz limit in "How to run" comes from there.
+
+The design returns the filter's transfer function as two sets of coefficients, which are converted into zeros and poles and plotted on the z-plane. The filter is stable when every pole sits inside the unit circle, which is the dashed circle in each pole-zero plot. Poles boost the response near their frequency, and zeros cancel it. The filter is then applied to the test signal with `lfilter`, and its frequency response is calculated with `freqz`.
+
 ## Results
 
 ### Low-pass filter
@@ -42,7 +47,9 @@ A band-pass filter keeps only the frequencies between a chosen low limit and hig
 ![Frequency response](p1/band3.png)
 
 ## What I learned
-Building this showed me that a filter's behaviour is set by where its poles and zeros sit on the z-plane. I saw how the same Butterworth design gives a low-pass, high-pass or band-pass response depending on the settings, and how the frequency response explains why one tone is kept and the other disappears in the time-domain plot.
+I learned that a filter's behaviour comes from where its poles and zeros sit on the z-plane, and that the same Butterworth design becomes a low-pass, high-pass or band-pass filter depending on the settings. Comparing the pole-zero plot, the time-domain plot and the frequency response for each case showed me that these are three views of the same filter.
+
+I also learned some practical coding lessons. While building it, I hit a bug where a variable named `signal` shadowed SciPy's `signal` module, and I found and fixed it myself. It taught me to avoid naming variables after imported modules and to read error messages closely instead of guessing.
 
 ## Limitations and next steps
 - The test signal is made of two sine waves, with no random noise yet.
